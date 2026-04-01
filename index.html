@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCSD 生物科学学院 生物学相关本科专业全览</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --border: #E0DDD6;
+    --text-primary: #1A1917;
+    --text-secondary: #6B6860;
+    --text-muted: #9E9C97;
+    --accent-navy: #1B3A5C;
+    --accent-gold: #C8963E;
+    --tab-active-bg: #1B3A5C;
+    --tab-active-text: #FFFFFF;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-card: 0 2px 12px rgba(0,0,0,0.07);
+    --font-display: 'Source Serif 4', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 48px 40px 80px;
+  }
+
+  /* ── Header ── */
+  .page-header { margin-bottom: 36px; }
+  .page-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+  .page-subtitle span { color: var(--text-secondary); }
+  .header-divider {
+    margin-top: 24px;
+    border: none;
+    border-top: 1.5px solid var(--accent-gold);
+    width: 60px;
+  }
+
+  /* ── Tab Bar ── */
+  .tab-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .tab-btn {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { border-color: var(--accent-navy); color: var(--accent-navy); }
+  .tab-btn.active {
+    background: var(--tab-active-bg);
+    color: var(--tab-active-text);
+    border-color: var(--tab-active-bg);
+  }
+
+  /* ── Tab Panels ── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── Intro Box ── */
+  .intro-box {
+    background: #EEF0F5;
+    border-radius: var(--radius-md);
+    padding: 22px 26px;
+    margin-bottom: 28px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--text-primary);
+  }
+  .intro-box strong { font-weight: 600; }
+
+  /* ── Cards Grid ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .cards-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr; } }
+
+  .major-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--border);
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .major-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--card-accent, #888);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .major-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+
+  .card-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+  .card-en {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+  .card-dept {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .tag {
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+
+  /* Tag color themes */
+  .tag-navy  { background: #E8EEF5; color: #1B3A5C; border-color: #C0CDD8; }
+  .tag-gold  { background: #FDF3E4; color: #8B6020; border-color: #EDD89A; }
+  .tag-green { background: #E6F4EC; color: #2A6E44; border-color: #B4D9C4; }
+  .tag-rose  { background: #FAEAEA; color: #8B2A2A; border-color: #E8BCBC; }
+  .tag-teal  { background: #E3F2F5; color: #1A6070; border-color: #B2D8E0; }
+  .tag-purple{ background: #EEE8F8; color: #5A3490; border-color: #CCBBEC; }
+  .tag-amber { background: #FEF4E6; color: #8B5A10; border-color: #F0C882; }
+  .tag-slate { background: #EEEDEF; color: #4A4856; border-color: #D0CDD5; }
+
+  /* Card accent colors */
+  .accent-purple { --card-accent: #7B5EA7; }
+  .accent-blue   { --card-accent: #3A6EA8; }
+  .accent-green  { --card-accent: #3A8A5C; }
+  .accent-olive  { --card-accent: #7A8A3A; }
+  .accent-teal   { --card-accent: #2A8080; }
+  .accent-navy   { --card-accent: #1B3A5C; }
+  .accent-gold   { --card-accent: #C8963E; }
+  .accent-coral  { --card-accent: #C85A3A; }
+
+  /* ── Detail Panel (各专业详解) ── */
+  .detail-list { display: flex; flex-direction: column; gap: 14px; }
+  .detail-card {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    padding: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .detail-header {
+    display: grid;
+    grid-template-columns: 6px 1fr;
+    gap: 0;
+  }
+  .detail-stripe { width: 6px; flex-shrink: 0; }
+  .detail-header-content {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .detail-header-left { display: flex; align-items: center; gap: 14px; }
+  .detail-code {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .detail-name-block {}
+  .detail-title-cn { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+  .detail-title-en { font-size: 12px; color: var(--text-muted); font-weight: 300; margin-top: 1px; }
+  .detail-chevron {
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .detail-card.open .detail-chevron { transform: rotate(180deg); }
+  .detail-body {
+    display: none;
+    padding: 0 20px 20px 26px;
+    border-top: 1px solid var(--border);
+  }
+  .detail-card.open .detail-body { display: block; }
+  .detail-section { margin-top: 14px; }
+  .detail-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .detail-section p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .detail-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .detail-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .detail-mini {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+  .detail-mini-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; font-weight: 500; }
+  .detail-mini-val { font-size: 13px; color: var(--text-primary); font-weight: 400; line-height: 1.5; }
+
+  /* ── Minor Panel ── */
+  .minor-intro { margin-bottom: 20px; }
+  .minor-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  @media (max-width: 900px) { .minor-grid { grid-template-columns: repeat(2,1fr); } }
+  .minor-card {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+  }
+  .minor-num { font-size: 11px; color: var(--text-muted); font-weight: 500; margin-bottom: 6px; }
+  .minor-name { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; line-height: 1.3; }
+  .minor-en { font-size: 11.5px; color: var(--text-muted); font-weight: 300; margin-bottom: 8px; }
+  .minor-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+  .minor-note {
+    margin-top: 20px;
+    background: #FDF3E4;
+    border-left: 3px solid var(--accent-gold);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #7A5C20;
+    line-height: 1.65;
+  }
+
+  /* ── Guide Panel ── */
+  .guide-grid { display: flex; flex-direction: column; gap: 12px; }
+  .guide-row {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+    align-items: start;
+    box-shadow: var(--shadow-card);
+  }
+  @media (max-width: 700px) { .guide-row { grid-template-columns: 1fr; gap: 10px; } }
+  .guide-goal { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
+  .guide-sub { font-size: 12px; color: var(--text-muted); font-weight: 300; }
+  .guide-right {}
+  .guide-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .guide-badge {
+    font-size: 12px; font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid;
+  }
+  .guide-tip { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ── PhD Panel ── */
+  .phd-intro-box {
+    background: var(--accent-navy);
+    color: #fff;
+    border-radius: var(--radius-md);
+    padding: 22px 26px;
+    margin-bottom: 24px;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+  .phd-intro-box strong { color: var(--accent-gold); }
+  .phd-section-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 24px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .phd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: 1.5px solid var(--border);
+  }
+  .phd-table th {
+    background: #F0EDE8;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 11px 16px;
+    text-align: left;
+  }
+  .phd-table td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-primary);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  .phd-table tr:hover td { background: #FAFAF8; }
+  .combo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 4px; }
+  @media (max-width: 900px) { .combo-grid { grid-template-columns: repeat(2,1fr); } }
+  .combo-card {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+  }
+  .combo-major { font-size: 13.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .combo-arrow { font-size: 12px; color: var(--accent-gold); margin: 4px 0; }
+  .combo-target { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.5; }
+  .combo-minor-label { font-size: 11px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .combo-minor-val { font-size: 12.5px; color: var(--accent-navy); font-weight: 500; }
+  .combo-tip { font-size: 12px; color: var(--text-muted); margin-top: 8px; line-height: 1.55; padding-top: 8px; border-top: 1px solid var(--border); }
+
+  /* ── Tab Highlight ── */
+  .tab-btn-highlight { border-color: var(--accent-gold) !important; color: #8B6020 !important; }
+  .tab-btn-highlight:hover { background: #FDF3E4 !important; border-color: var(--accent-gold) !important; color: #8B6020 !important; }
+  .tab-btn-highlight.active { background: var(--accent-gold) !important; color: #fff !important; border-color: var(--accent-gold) !important; }
+
+  /* ── Transfer Panel ── */
+  .transfer-hero {
+    background: var(--accent-navy);
+    border-radius: var(--radius-lg);
+    padding: 26px 30px;
+    margin-bottom: 24px;
+    color: #fff;
+  }
+  .transfer-hero-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+  .transfer-hero-body { font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.82); }
+  .transfer-hero-body strong { color: #F5C96A; font-weight: 600; }
+
+  .transfer-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 900px) { .transfer-rules-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 580px) { .transfer-rules-grid { grid-template-columns: 1fr; } }
+
+  .rule-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 18px 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .rule-num { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .rule-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; line-height: 1.3; }
+  .rule-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+  .rule-desc strong { color: var(--text-primary); font-weight: 600; }
+  .rule-card-warn { border-color: #EDD89A; }
+  .rule-card-warn .rule-num { color: #8B6020; }
+
+  .tr-section-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 24px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .major-transfer-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .mt-row {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: 5px 1fr;
+  }
+  .mt-stripe { width: 5px; flex-shrink: 0; }
+  .mt-content {
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 130px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 780px) { .mt-content { grid-template-columns: 1fr; gap: 8px; } }
+  .mt-major { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+  .mt-code-label { font-size: 11px; color: var(--text-muted); }
+  .mt-extra { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+  .mt-extra strong { color: var(--text-primary); font-weight: 600; }
+  .mt-diff {
+    font-size: 12px; font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 100px;
+    text-align: center;
+    white-space: nowrap;
+    align-self: start;
+    margin-top: 2px;
+  }
+  .diff-easy   { background: #E6F4EC; color: #2A6E44; border: 1px solid #B4D9C4; }
+  .diff-medium { background: #FDF3E4; color: #8B6020; border: 1px solid #EDD89A; }
+  .diff-hard   { background: #FAEAEA; color: #8B2A2A; border: 1px solid #E8BCBC; }
+
+  .tips-box {
+    background: #FDF8EE;
+    border: 1.5px solid #EDD89A;
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+    margin-top: 4px;
+  }
+  .tips-box-title { font-size: 13.5px; font-weight: 600; color: #7A5010; margin-bottom: 12px; }
+  .tips-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .tips-list li {
+    font-size: 13px; color: #7A5820; line-height: 1.65;
+    padding-left: 18px; position: relative;
+  }
+  .tips-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent-gold); font-weight: 700; }
+  .tips-list li strong { color: #4A3010; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1 class="page-title">UCSD 生物科学学院 生物学相关本科专业全览</h1>
+  <p class="page-subtitle">
+    <span>School of Biological Sciences</span> · Division of Biological Sciences · <span>2025–2026学年</span>
+  </p>
+  <hr class="header-divider">
+</div>
+
+<!-- Tab Bar -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('overview', this)">① 专业总览（7个）</button>
+  <button class="tab-btn" onclick="switchTab('detail', this)">② 各专业详解</button>
+  <button class="tab-btn" onclick="switchTab('minor', this)">③ 辅修方向</button>
+  <button class="tab-btn" onclick="switchTab('guide', this)">④ 专业选择建议</button>
+  <button class="tab-btn" onclick="switchTab('phd', this)">⑤ PhD深造及辅修课程建议</button>
+  <button class="tab-btn tab-btn-highlight" onclick="switchTab('transfer', this)">⑥ 转专业政策</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     ① 专业总览
+══════════════════════════════════════ -->
+<div id="panel-overview" class="tab-panel active">
+  <div class="intro-box">
+    UCSD生物科学学院共设 <strong>7个本科专业</strong>，全部授予理学学士（B.S.）学位，涵盖从分子层面到生态系统层面的完整生物学谱系。所有专业共享统一的 <strong>核心基础课程</strong>，包括细胞生物学（BILD 1/2/3）、普通化学、有机化学、生物化学、微积分和物理。<strong>从2025年春季起，所有生物专业不再实行选择性限制录取，所有学生均可申报。</strong>学院归属（College）与专业无关，任何学院的学生均可选读任意专业。
+  </div>
+  <div class="cards-grid">
+
+    <div class="major-card accent-blue">
+      <div class="card-eyebrow">专业 01 · 计算生物学</div>
+      <div class="card-title">生物信息学</div>
+      <div class="card-en">Biology with Specialization in Bioinformatics</div>
+      <div class="card-dept">生物科学学院 (BI34)</div>
+      <div class="card-tags">
+        <span class="tag tag-navy">B.S.</span>
+        <span class="tag tag-teal">计算方法</span>
+        <span class="tag tag-purple">跨学科</span>
+      </div>
+    </div>
+
+    <div class="major-card accent-olive">
+      <div class="card-eyebrow">专业 02 · 生态进化</div>
+      <div class="card-title">生态学、行为学与进化</div>
+      <div class="card-en">Ecology, Behavior and Evolution</div>
+      <div class="card-dept">生物科学学院 (BI30)</div>
+      <div class="card-tags">
+        <span class="tag tag-navy">B.S.</span>
+        <span class="tag tag-green">保育生物学</span>
+        <span class="tag tag-green">野外研究</span>
+      </div>
+    </div>
+
+    <div class="major-card accent-gold">
+      <div class="card-eyebrow">专业 03 · 综合生物学</div>
+      <div class="card-title">普通生物学</div>
+      <div class="card-en">General Biology</div>
+      <div class="card-dept">生物科学学院 (BI31)</div>
+      <div class="card-tags">
+        <span class="tag tag-navy">B.S.</span>
+        <span class="tag tag-gold">灵活度最高</span>
+        <span class="tag tag-amber">Pre-Med友好</span>
+        <span class="tag" style="background:#1B3A5C;color:#FFFFFF;border-color:#1B3A5C;font-weight:600;">⭐ 我的专业</span>
+      </div>
+    </div>
+
+    <div class="major-card accent-coral">
+      <div class="card-eyebrow">专业 04 · 人体科学</div>
+      <div class="card-title">人类生物学</div>
+      <div class="card-en">Human Biology</div>
+      <div class="card-dept">生物科学学院 (BI35)</div>
+      <div class="card-tags">
+        <span class="tag tag-navy">B.S.</span>
+        <span class="tag tag-rose">医学预科</span>
+        <span class="tag tag-rose">人体生理</span>
+      </div>
+    </div>
+
+    <div class="major-card accent-teal">
+      <div class="card-eyebrow">专业 05 · 微生物层面</div>
+      <div class="card-title">微生物学</div>
+      <div class="card-en">Microbiology</div>
+      <div class="card-dept">生物科学学院 (BI32)</div>
+      <div class="card-tags">
+        <span class="tag tag-navy">B.S.</span>
+        <span class="tag tag-teal">生物技术</span>
+        <span class="tag tag-teal">免疫学</span>
+      </div>
+    </div>
+
+    <div class="major-card accent-purple">
+      <div class="card-eyebrow">专业 06 · 分子层面</div>
+      <div class="card-title">分子与细胞生物学</div>
+      <div class="card-en">Molecular and Cell Biology</div>
+      <div class="card-dept">生物科学学院 (BI37)</div>
+      <div class="card-tags">
+        <span class="tag tag-navy">B.S.</span>
+        <span class="tag tag-purple">热门</span>
+        <span class="tag tag-purple">科研导向</span>
+      </div>
+    </div>
+
+    <div class="major-card accent-navy">
+      <div class="card-eyebrow">专业 07 · 神经科学</div>
+      <div class="card-title">神经生物学</div>
+      <div class="card-en">Neurobiology</div>
+      <div class="card-dept">生物科学学院 (BI38)</div>
+      <div class="card-tags">
+        <span class="tag tag-navy">B.S.</span>
+        <span class="tag tag-slate">跨学科</span>
+        <span class="tag tag-navy">增长最快</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ② 各专业详解
+══════════════════════════════════════ -->
+<div id="panel-detail" class="tab-panel">
+
+  <div class="detail-list">
+
+    <!-- MCB -->
+    <div class="detail-card" id="dc1">
+      <div class="detail-header">
+        <div class="detail-stripe" style="background:#7B5EA7"></div>
+        <div class="detail-header-content" onclick="toggleDetail('dc1')">
+          <div class="detail-header-left">
+            <span class="detail-code" style="background:#EEE8F8;color:#5A3490">BI34</span>
+            <div class="detail-name-block">
+              <div class="detail-title-cn">生物信息学</div>
+              <div class="detail-title-en">Biology with Specialization in Bioinformatics</div>
+            </div>
+          </div>
+          <span class="detail-chevron">▼</span>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-section">
+          <div class="detail-section-title">专业简介</div>
+          <p>交叉学科专业，融合生物学、计算机科学与统计学，专为希望用计算方法解析基因组、蛋白质组、进化等生物大数据问题的学生设计。在AI驱动生命科学的时代，就业市场需求极为旺盛。</p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">核心课程方向</div>
+          <div class="detail-tags">
+            <span class="tag tag-purple">算法与数据结构</span>
+            <span class="tag tag-purple">基因组学</span>
+            <span class="tag tag-purple">机器学习</span>
+            <span class="tag tag-purple">统计分析</span>
+            <span class="tag tag-purple">Python / R 编程</span>
+            <span class="tag tag-purple">进化生物学</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-mini">
+            <div class="detail-mini-label">主要就业方向</div>
+            <div class="detail-mini-val">生物技术公司、AI+医疗、基因组数据分析、生物制药研发部门</div>
+          </div>
+          <div class="detail-mini">
+            <div class="detail-mini-label">主要深造方向</div>
+            <div class="detail-mini-val">生物信息学PhD、计算生物学、系统生物学、生物统计学</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EBE -->
+    <div class="detail-card" id="dc2">
+      <div class="detail-header">
+        <div class="detail-stripe" style="background:#7A8A3A"></div>
+        <div class="detail-header-content" onclick="toggleDetail('dc2')">
+          <div class="detail-header-left">
+            <span class="detail-code" style="background:#EEF2DC;color:#4A5A20">BI30</span>
+            <div class="detail-name-block">
+              <div class="detail-title-cn">生态学、行为学与进化</div>
+              <div class="detail-title-en">Ecology, Behavior and Evolution</div>
+            </div>
+          </div>
+          <span class="detail-chevron">▼</span>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-section">
+          <div class="detail-section-title">专业简介</div>
+          <p>从宏观视角研究生物与环境的关系，包括动物行为学、种群生态学、物种演化与保护生物学。是七个专业中最"野外导向"的方向，毗邻托雷松自然保护区，具备得天独厚的实地研究条件。</p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">核心课程方向</div>
+          <div class="detail-tags">
+            <span class="tag tag-green">种群生态</span>
+            <span class="tag tag-green">进化论</span>
+            <span class="tag tag-green">动物行为</span>
+            <span class="tag tag-green">保育生物学</span>
+            <span class="tag tag-green">生物统计</span>
+            <span class="tag tag-green">野外调查方法</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-mini">
+            <div class="detail-mini-label">主要就业方向</div>
+            <div class="detail-mini-val">环保机构、国家公园、政策咨询、野外调查、科学传播</div>
+          </div>
+          <div class="detail-mini">
+            <div class="detail-mini-label">主要深造方向</div>
+            <div class="detail-mini-val">生态学/进化生物学PhD、环境科学、保育生物学研究</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- General -->
+    <div class="detail-card" id="dc3">
+      <div class="detail-header">
+        <div class="detail-stripe" style="background:#C8963E"></div>
+        <div class="detail-header-content" onclick="toggleDetail('dc3')">
+          <div class="detail-header-left">
+            <span class="detail-code" style="background:#FDF3E4;color:#8B6020">BI31</span>
+            <div class="detail-name-block">
+              <div class="detail-title-cn">普通生物学</div>
+              <div class="detail-title-en">General Biology</div>
+            </div>
+          </div>
+          <span class="detail-chevron">▼</span>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-section">
+          <div class="detail-section-title">专业简介</div>
+          <p>覆盖生物学各子领域的宽口径专业，上层选修高度自由，可跨生物学各方向选课。适合尚未确定细分方向的学生，或希望保持最大灵活性（如准备同时申请医学院和研究生院）的学生。</p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">核心课程方向</div>
+          <div class="detail-tags">
+            <span class="tag tag-gold">多学科综合</span>
+            <span class="tag tag-gold">选课自由度最高</span>
+            <span class="tag tag-gold">健康职业预备</span>
+            <span class="tag tag-gold">科学传播</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-mini">
+            <div class="detail-mini-label">主要就业方向</div>
+            <div class="detail-mini-val">医学院、法学院（科学领域）、科学教育、政策制定</div>
+          </div>
+          <div class="detail-mini">
+            <div class="detail-mini-label">特别说明</div>
+            <div class="detail-mini-val">选修自由度最大，是Pre-Med学生保留最多时间安排临床实习的最优专业之一</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Human Bio -->
+    <div class="detail-card" id="dc4">
+      <div class="detail-header">
+        <div class="detail-stripe" style="background:#C85A3A"></div>
+        <div class="detail-header-content" onclick="toggleDetail('dc4')">
+          <div class="detail-header-left">
+            <span class="detail-code" style="background:#FAEEE8;color:#8B3A20">BI35</span>
+            <div class="detail-name-block">
+              <div class="detail-title-cn">人类生物学</div>
+              <div class="detail-title-en">Human Biology</div>
+            </div>
+          </div>
+          <span class="detail-chevron">▼</span>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-section">
+          <div class="detail-section-title">专业简介</div>
+          <p>以人体为研究对象，涵盖人体生理、人类遗传学、人类发育与疾病机制。比普通生物学更聚焦人体系统，课程设计与MCAT考点高度对齐，是医学预科（Pre-Med）学生的黄金路线之一。</p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">核心课程方向</div>
+          <div class="detail-tags">
+            <span class="tag tag-rose">人体生理学 (BIPN 100)</span>
+            <span class="tag tag-rose">人类遗传学</span>
+            <span class="tag tag-rose">疾病机制</span>
+            <span class="tag tag-rose">发育生物学</span>
+            <span class="tag tag-rose">神经生理</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-mini">
+            <div class="detail-mini-label">主要就业方向</div>
+            <div class="detail-mini-val">医学院、护理学院、公共卫生、医学研究机构</div>
+          </div>
+          <div class="detail-mini">
+            <div class="detail-mini-label">特别说明</div>
+            <div class="detail-mini-val">Pre-Med黄金路线，课程与MCAT高度对齐；建议同步完成BISP 199本科科研</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Micro -->
+    <div class="detail-card" id="dc5">
+      <div class="detail-header">
+        <div class="detail-stripe" style="background:#2A8080"></div>
+        <div class="detail-header-content" onclick="toggleDetail('dc5')">
+          <div class="detail-header-left">
+            <span class="detail-code" style="background:#E3F2F5;color:#1A6070">BI32</span>
+            <div class="detail-name-block">
+              <div class="detail-title-cn">微生物学</div>
+              <div class="detail-title-en">Microbiology</div>
+            </div>
+          </div>
+          <span class="detail-chevron">▼</span>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-section">
+          <div class="detail-section-title">专业简介</div>
+          <p>研究细菌、病毒、真菌等微生物的生物学，涵盖微生物遗传学、感染与免疫、微生物多样性与应用。圣迭戈拥有全球密度最高的生物技术公司群落之一，该专业与本地产业生态高度联动。</p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">核心课程方向</div>
+          <div class="detail-tags">
+            <span class="tag tag-teal">病毒学</span>
+            <span class="tag tag-teal">免疫学</span>
+            <span class="tag tag-teal">微生物遗传</span>
+            <span class="tag tag-teal">感染疾病</span>
+            <span class="tag tag-teal">生物技术应用</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-mini">
+            <div class="detail-mini-label">主要就业方向</div>
+            <div class="detail-mini-val">疫苗研发、抗生素开发、生物安全、公共卫生机构、生物制药</div>
+          </div>
+          <div class="detail-mini">
+            <div class="detail-mini-label">特别说明</div>
+            <div class="detail-mini-val">与Illumina、Vividion等本地顶尖生物科技公司校友网络直连</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MCB -->
+    <div class="detail-card" id="dc6">
+      <div class="detail-header">
+        <div class="detail-stripe" style="background:#3A6EA8"></div>
+        <div class="detail-header-content" onclick="toggleDetail('dc6')">
+          <div class="detail-header-left">
+            <span class="detail-code" style="background:#E8EEF5;color:#1B3A5C">BI37</span>
+            <div class="detail-name-block">
+              <div class="detail-title-cn">分子与细胞生物学</div>
+              <div class="detail-title-en">Molecular and Cell Biology</div>
+            </div>
+          </div>
+          <span class="detail-chevron">▼</span>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-section">
+          <div class="detail-section-title">专业简介</div>
+          <p>最分子层面的生物学方向，深入研究DNA复制、转录、翻译、细胞信号通路与细胞周期调控。实验技能要求最高，学术研究导向最强，是有志冲顶一流PhD项目学生的首选专业。</p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">核心课程方向</div>
+          <div class="detail-tags">
+            <span class="tag tag-navy">基因调控</span>
+            <span class="tag tag-navy">细胞信号通路</span>
+            <span class="tag tag-navy">蛋白质生化</span>
+            <span class="tag tag-navy">分子遗传学</span>
+            <span class="tag tag-navy">实验技术密集</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-mini">
+            <div class="detail-mini-label">主要就业方向</div>
+            <div class="detail-mini-val">学术研究、生物制药、基因治疗、分子诊断技术</div>
+          </div>
+          <div class="detail-mini">
+            <div class="detail-mini-label">特别说明</div>
+            <div class="detail-mini-val">最适合有志冲顶PhD的学生；建议大一起加入PI实验室积累科研经验</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neuro -->
+    <div class="detail-card" id="dc7">
+      <div class="detail-header">
+        <div class="detail-stripe" style="background:#1B3A5C"></div>
+        <div class="detail-header-content" onclick="toggleDetail('dc7')">
+          <div class="detail-header-left">
+            <span class="detail-code" style="background:#E2EAF2;color:#1B3A5C">BI38</span>
+            <div class="detail-name-block">
+              <div class="detail-title-cn">神经生物学</div>
+              <div class="detail-title-en">Neurobiology</div>
+            </div>
+          </div>
+          <span class="detail-chevron">▼</span>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-section">
+          <div class="detail-section-title">专业简介</div>
+          <p>从分子到系统层面研究神经系统，包括突触传递、神经回路、感知与运动、神经发育及神经退行性疾病机制。UCSD在神经科学方面排名全美前三，拥有Salk研究所、Kavli脑与心智研究所等世界级平台。</p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">核心课程方向</div>
+          <div class="detail-tags">
+            <span class="tag tag-slate">神经生理学 (BIPN 140)</span>
+            <span class="tag tag-slate">突触生物学</span>
+            <span class="tag tag-slate">感觉系统</span>
+            <span class="tag tag-slate">神经发育</span>
+            <span class="tag tag-slate">神经退行性疾病</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-mini">
+            <div class="detail-mini-label">主要就业方向</div>
+            <div class="detail-mini-val">神经科研究、神经药理学、神经技术公司、临床神经学</div>
+          </div>
+          <div class="detail-mini">
+            <div class="detail-mini-label">特别说明</div>
+            <div class="detail-mini-val">依托全美顶尖神经科学师资与Salk研究所联合PhD项目，是增长最快的方向之一</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ③ 辅修方向
+══════════════════════════════════════ -->
+<div id="panel-minor" class="tab-panel">
+  <div class="intro-box minor-intro">
+    生物科学学院仅提供 <strong>1个官方辅修方向</strong>（General Biology Minor），且生物学主修生不得在本学院内辅修。但生物专业学生可广泛辅修校内其他系/学院的项目。以下列出最具战略价值的辅修组合（校内其他部门辅修），共12个方向供参考。
+  </div>
+
+  <div class="minor-grid">
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 01 · 官方唯一</div>
+      <div class="minor-name">普通生物学辅修</div>
+      <div class="minor-en">General Biology Minor</div>
+      <div class="minor-desc">非生物专业学生可辅修。需完成28学分，含至少20学分高年级课程（BIEB/BICD/BIPN/BIMM等）。最低GPA 2.0。</div>
+    </div>
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 02 · 最强化学基础</div>
+      <div class="minor-name">化学辅修</div>
+      <div class="minor-en">Chemistry Minor</div>
+      <div class="minor-desc">强化有机化学与物理化学基础，对MCB、Microbiology专业学生深化实验机制理解极有帮助。</div>
+    </div>
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 03 · 分子机制深化</div>
+      <div class="minor-name">生物化学辅修</div>
+      <div class="minor-en">Biochemistry Minor</div>
+      <div class="minor-desc">与MCB专业课程互补性强，强化蛋白质、代谢与酶学基础，是冲击生化方向PhD的加分项。</div>
+    </div>
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 04 · AI时代必备</div>
+      <div class="minor-name">计算机科学辅修</div>
+      <div class="minor-en">Computer Science Minor</div>
+      <div class="minor-desc">Bioinformatics专业首选搭档。掌握算法与数据结构，在生物信息学就业市场形成鲜明竞争优势。</div>
+    </div>
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 05 · 定量分析</div>
+      <div class="minor-name">数据科学辅修</div>
+      <div class="minor-en">Data Science Minor</div>
+      <div class="minor-desc">面向大数据生物学，覆盖统计建模、机器学习与数据可视化，与Bioinformatics或EBE专业高度协同。</div>
+    </div>
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 06 · 理论深度</div>
+      <div class="minor-name">数学辅修</div>
+      <div class="minor-en">Mathematics Minor</div>
+      <div class="minor-desc">为EBE与Bioinformatics专业提供扎实的微分方程、线代与概率统计基础，是定量生物学方向PhD的重要准备。</div>
+    </div>
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 07 · 神经+行为</div>
+      <div class="minor-name">认知科学辅修</div>
+      <div class="minor-en">Cognitive Science Minor</div>
+      <div class="minor-desc">UCSD认知科学系全球顶尖，Neurobiology专业辅修后可将行为与神经机制结合，在申请神经科学PhD时极具差异化竞争力。</div>
+    </div>
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 08 · Pre-Med补充</div>
+      <div class="minor-name">心理学辅修</div>
+      <div class="minor-en">Psychology Minor</div>
+      <div class="minor-desc">MCAT包含心理学内容，与Human Biology或Neurobiology搭配，兼顾医学院申请与行为科学视角。</div>
+    </div>
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 09 · 全球卫生视野</div>
+      <div class="minor-name">全球卫生辅修</div>
+      <div class="minor-en">Global Health Minor</div>
+      <div class="minor-desc">由Roosevelt学院主导，适合Human Biology或Microbiology学生拓展公共卫生与国际疾病防控视野。</div>
+    </div>
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 10 · 政策接口</div>
+      <div class="minor-name">科学政策辅修</div>
+      <div class="minor-en">Science Policy Minor (GPS)</div>
+      <div class="minor-desc">通过政策学院（GPS）相关课程了解科学与政府决策的接口，适合希望进入公共卫生政策或监管机构的学生。</div>
+    </div>
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 11 · 工程接口</div>
+      <div class="minor-name">生物工程辅修</div>
+      <div class="minor-en">Bioengineering Minor</div>
+      <div class="minor-desc">与MCB或Neurobiology结合，面向神经技术、医疗器械、合成生物学方向，是进入生物技术创业公司的理想跳板。</div>
+    </div>
+
+    <div class="minor-card">
+      <div class="minor-num">辅修 12 · 人文社科维度</div>
+      <div class="minor-name">人类发育科学辅修</div>
+      <div class="minor-en">Human Developmental Sciences Minor</div>
+      <div class="minor-desc">覆盖生物、认知与社会文化三维度，Pre-Med学生辅修后在医学院申请文书中可展示更丰富的人文关怀视角。</div>
+    </div>
+
+  </div>
+
+  <div class="minor-note">
+    ⚠️ 注意：生物科学学院本专业学生（主修7个BioSci方向之一）不得同时以生物学作为辅修。且最多可有8学分（2门高年级课）在主修和辅修之间重叠计算。申报辅修通过 TritonLink 的 Major/Minor Tool 完成。
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ④ 专业选择建议
+══════════════════════════════════════ -->
+<div id="panel-guide" class="tab-panel">
+  <div class="intro-box">
+    专业选择的核心逻辑是 <strong>目标导向</strong>——根据毕业后的志向反向推导最优专业路径。UCSD生物学专业间切换相对灵活，可在TritonLink提交换专业申请，因此大一从General Biology起步、确定方向后再转专业是常见且合理的策略。
+  </div>
+
+  <div class="guide-grid">
+
+    <div class="guide-row">
+      <div>
+        <div class="guide-goal">申请医学院（Pre-Med）</div>
+        <div class="guide-sub">MCAT备考 + 临床背景积累</div>
+      </div>
+      <div class="guide-right">
+        <div class="guide-badges">
+          <span class="guide-badge" style="background:#FAEEE8;color:#8B3A20;border-color:#EDB89A">Human Biology ★ 首选</span>
+          <span class="guide-badge" style="background:#FDF3E4;color:#8B6020;border-color:#EDD89A">General Biology</span>
+        </div>
+        <div class="guide-tip">Human Bio课程与MCAT考点高度对齐（BIPN 100人体生理是MCAT核心），选修余量大，便于安排临床志愿和科研。建议同步完成BISP 199本科科研，并在申请前积累200+小时临床接触经验。</div>
+      </div>
+    </div>
+
+    <div class="guide-row">
+      <div>
+        <div class="guide-goal">攻读生物学PhD</div>
+        <div class="guide-sub">顶尖学术研究导向</div>
+      </div>
+      <div class="guide-right">
+        <div class="guide-badges">
+          <span class="guide-badge" style="background:#E8EEF5;color:#1B3A5C;border-color:#C0CDD8">Molecular & Cell Bio ★ 首选</span>
+          <span class="guide-badge" style="background:#FBEAF0;color:#8B2A5A;border-color:#E8BCCC">Microbiology</span>
+          <span class="guide-badge" style="background:#E2EAF2;color:#1B3A5C;border-color:#BAC8D5">Neurobiology</span>
+        </div>
+        <div class="guide-tip">MCB技术训练最扎实，实验室技能全面；建议大一即联系PI争取BISP 199科研机会，大三可申请荣誉论文（需GPA≥3.6）。顶尖PhD项目（Broad/MIT/Stanford）申请者通常有1–2篇共同作者论文或预印本。</div>
+      </div>
+    </div>
+
+    <div class="guide-row">
+      <div>
+        <div class="guide-goal">进入生物技术/制药行业</div>
+        <div class="guide-sub">圣迭戈产业集群</div>
+      </div>
+      <div class="guide-right">
+        <div class="guide-badges">
+          <span class="guide-badge" style="background:#E3F2F5;color:#1A6070;border-color:#B2D8E0">Microbiology ★ 首选</span>
+          <span class="guide-badge" style="background:#E8EEF5;color:#1B3A5C;border-color:#C0CDD8">Molecular & Cell Bio</span>
+          <span class="guide-badge" style="background:#EEE8F8;color:#5A3490;border-color:#CCBBEC">Bioinformatics</span>
+        </div>
+        <div class="guide-tip">圣迭戈是全球生物技术密度最高的城市之一，UCSD校友网络覆盖Illumina、Vividion、Janssen、Daiichi Sankyo等本地巨头。建议积极参加学院组织的行业招聘会与BISP 197实习课程。</div>
+      </div>
+    </div>
+
+    <div class="guide-row">
+      <div>
+        <div class="guide-goal">数据科学 + 生命科学</div>
+        <div class="guide-sub">AI驱动生物学</div>
+      </div>
+      <div class="guide-right">
+        <div class="guide-badges">
+          <span class="guide-badge" style="background:#EEE8F8;color:#5A3490;border-color:#CCBBEC">Bioinformatics ★ 首选</span>
+        </div>
+        <div class="guide-tip">强烈建议同时辅修计算机科学或数据科学。就业市场需求旺盛，初级生物信息学工程师薪资竞争力显著高于传统生物学方向。本科期间发表计算生物学工具/数据库论文对PhD申请帮助极大。</div>
+      </div>
+    </div>
+
+    <div class="guide-row">
+      <div>
+        <div class="guide-goal">环境/保育/政策领域</div>
+        <div class="guide-sub">宏观生态方向</div>
+      </div>
+      <div class="guide-right">
+        <div class="guide-badges">
+          <span class="guide-badge" style="background:#EEF2DC;color:#4A5A20;border-color:#C8D89A">Ecology, Behavior & Evolution ★ 首选</span>
+        </div>
+        <div class="guide-tip">毗邻托雷松自然保护区，野外实习与长期生态监测资源丰富。强烈建议辅修数学/统计或数据科学，定量生态学能力是该领域PhD申请的核心竞争力。毕业后适合向NGO、政府机构、科学政策方向发展。</div>
+      </div>
+    </div>
+
+    <div class="guide-row">
+      <div>
+        <div class="guide-goal">神经科学/神经技术</div>
+        <div class="guide-sub">脑科学前沿</div>
+      </div>
+      <div class="guide-right">
+        <div class="guide-badges">
+          <span class="guide-badge" style="background:#E2EAF2;color:#1B3A5C;border-color:#BAC8D5">Neurobiology ★ 首选</span>
+        </div>
+        <div class="guide-tip">UCSD神经科学排名全美前三，Salk研究所、Kavli脑与心智研究所资源可直接对接。辅修认知科学可形成差异化优势；有志于神经技术行业的学生可同时辅修生物工程。</div>
+      </div>
+    </div>
+
+    <div class="guide-row">
+      <div>
+        <div class="guide-goal">尚未确定方向</div>
+        <div class="guide-sub">探索期 / 最大灵活性</div>
+      </div>
+      <div class="guide-right">
+        <div class="guide-badges">
+          <span class="guide-badge" style="background:#FDF3E4;color:#8B6020;border-color:#EDD89A">General Biology ★ 首选</span>
+        </div>
+        <div class="guide-tip">选课自由度最高，可广泛尝试各生物学子领域课程。确定方向后，在BioSci内换专业政策宽松，大二前转专业几乎不影响按时毕业。大一期间尽量多旁听不同实验室的研究生讨论会（seminar），是发现兴趣的最快路径。</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ⑤ PhD深造及辅修课程建议
+══════════════════════════════════════ -->
+<div id="panel-phd" class="tab-panel">
+
+  <div class="phd-intro-box">
+    UCSD生物科学PhD项目是 <strong>生物科学学院与索尔克生物研究所（Salk Institute）的联合项目</strong>，拥有超过100位教师，构建了全球顶尖的生物学研究社区。PhD项目录取极具竞争性，约 <strong>30%的入学生为国际学生</strong>，所有录取学生获全额奖学金支持。主要研究领域涵盖结构生物学、细胞生物学、发育生物学、神经生物学、免疫学、微生物学、病毒学、植物生物学、生态学与进化生物学，当前重点增长方向为定量生物学与数据科学。
+  </div>
+
+  <div class="phd-section-title">主要PhD申请路径与本科背景对应</div>
+
+  <table class="phd-table">
+    <thead>
+      <tr>
+        <th>目标PhD方向</th>
+        <th>最优本科专业</th>
+        <th>关键准备</th>
+        <th>UCSD内部申请渠道</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>分子与细胞生物学 PhD</td>
+        <td>Molecular & Cell Bio (BI37)</td>
+        <td>BISP 199科研 + 荣誉论文 + 有机化学/生化成绩</td>
+        <td>BioSci PhD（通用/分子机制方向）</td>
+      </tr>
+      <tr>
+        <td>神经生物学 PhD</td>
+        <td>Neurobiology (BI38)</td>
+        <td>Salk/Kavli实验室轮转 + 认知科学背景</td>
+        <td>BioSci PhD 神经生物学方向</td>
+      </tr>
+      <tr>
+        <td>生态学/进化生物学 PhD</td>
+        <td>Ecology, Behavior & Evolution (BI30)</td>
+        <td>定量统计 + 野外调查经验 + 第一作者数据</td>
+        <td>BioSci PhD EBE方向</td>
+      </tr>
+      <tr>
+        <td>微生物学/免疫学 PhD</td>
+        <td>Microbiology (BI32)</td>
+        <td>病毒学/免疫学实验室经验 + 生化基础</td>
+        <td>BioSci PhD / Biomedical Sciences (BMS)</td>
+      </tr>
+      <tr>
+        <td>生物信息学 PhD</td>
+        <td>Bioinformatics (BI34)</td>
+        <td>CS辅修 + GitHub项目 + 计算生物学论文</td>
+        <td>Bioinformatics & Systems Biology PhD</td>
+      </tr>
+      <tr>
+        <td>生物医学科学 PhD (BMS)</td>
+        <td>Human Biology (BI35) / MCB (BI37)</td>
+        <td>有机化学 + 生化 + 人体生理 + 临床科研经历</td>
+        <td>Biomedical Sciences Graduate Program</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="phd-section-title">最优本科专业 × 辅修组合建议</div>
+  <div class="combo-grid">
+
+    <div class="combo-card">
+      <div class="combo-major">MCB (BI37)</div>
+      <div class="combo-arrow">→ 冲顶分子生物学/细胞生物学 PhD</div>
+      <div class="combo-target">目标：MIT/Stanford/Broad/UCSF 级别项目</div>
+      <div class="combo-minor-label">推荐辅修</div>
+      <div class="combo-minor-val">Chemistry 或 Biochemistry Minor</div>
+      <div class="combo-tip">为PhD提供更深厚的机制化学背景；大一开始联系PI，争取大二进实验室，大三申请BISP 199。</div>
+    </div>
+
+    <div class="combo-card">
+      <div class="combo-major">Neurobiology (BI38)</div>
+      <div class="combo-arrow">→ 神经科学/神经技术 PhD</div>
+      <div class="combo-target">目标：Salk联合PhD / 顶尖神经科学项目</div>
+      <div class="combo-minor-label">推荐辅修</div>
+      <div class="combo-minor-val">Cognitive Science Minor</div>
+      <div class="combo-tip">UCSD认知科学全球顶尖，与神经生物学结合可形成系统神经科学的独特视角，显著提升PhD申请竞争力。</div>
+    </div>
+
+    <div class="combo-card">
+      <div class="combo-major">Bioinformatics (BI34)</div>
+      <div class="combo-arrow">→ 计算生物学/生物信息学 PhD</div>
+      <div class="combo-target">目标：定量生物学顶尖项目</div>
+      <div class="combo-minor-label">推荐辅修</div>
+      <div class="combo-minor-val">Computer Science 或 Data Science Minor</div>
+      <div class="combo-tip">本科期间发表开源生物信息学工具或数据库是PhD申请的强力加分项；积极参与基因组学实验室合作。</div>
+    </div>
+
+    <div class="combo-card">
+      <div class="combo-major">Microbiology (BI32)</div>
+      <div class="combo-arrow">→ 微生物学/免疫学/病毒学 PhD</div>
+      <div class="combo-target">目标：BioSci PhD / BMS PhD</div>
+      <div class="combo-minor-label">推荐辅修</div>
+      <div class="combo-minor-val">Chemistry Minor 或 Public Health Minor</div>
+      <div class="combo-tip">与Salk研究所免疫学实验室合作是极佳起点；生物技术行业实习（BISP 197）同样对行业导向学生非常有价值。</div>
+    </div>
+
+    <div class="combo-card">
+      <div class="combo-major">EBE (BI30)</div>
+      <div class="combo-arrow">→ 生态学/进化生物学 PhD</div>
+      <div class="combo-target">目标：定量生态/保育生物学项目</div>
+      <div class="combo-minor-label">推荐辅修</div>
+      <div class="combo-minor-val">Mathematics 或 Data Science Minor</div>
+      <div class="combo-tip">定量生态学能力（种群动态建模、统计推断）是现代生态学PhD申请的核心竞争力，强烈建议修读R/Python数据分析课程。</div>
+    </div>
+
+    <div class="combo-card">
+      <div class="combo-major">Human Bio (BI35) / General Bio</div>
+      <div class="combo-arrow">→ 医学院（MD）路线</div>
+      <div class="combo-target">目标：医学院MCAT+GPA双优</div>
+      <div class="combo-minor-label">推荐辅修</div>
+      <div class="combo-minor-val">Human Developmental Sciences 或 Psychology Minor</div>
+      <div class="combo-tip">MCAT包含心理学与社会学内容；HDS辅修有助于在医学院个人陈述中展示全人医疗理念，形成差异化申请亮点。</div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     ⑥ 转专业政策
+══════════════════════════════════════ -->
+<div id="panel-transfer" class="tab-panel">
+
+  <div class="transfer-hero">
+    <div class="transfer-hero-title">从 General Biology 转其他专业：完全可以，且相当灵活</div>
+    <div class="transfer-hero-body">
+      所有在读学生均可在生物科学学院七个方向之间<strong>自由申报或切换</strong>，通过 TritonLink 的 Major/Minor 工具提交申请，大多数请求<strong>自动处理</strong>，无需人工审批。General Biology 是转专业最友好的出发点——它与其他六个方向共享最多的基础核心课，相当于一个"通用底座"。
+    </div>
+  </div>
+
+  <div class="tr-section-title">三条对所有人适用的通用限制</div>
+  <div class="transfer-rules-grid">
+
+    <div class="rule-card rule-card-warn">
+      <div class="rule-num">限制 01 · 最关键</div>
+      <div class="rule-title">150学分触发严格审查</div>
+      <div class="rule-desc">已累积 <strong>150学分或以上</strong>的学生，必须提交从当前学期到毕业的逐季度完整课程计划，并须同时获得<strong>学科部门与住宿学院</strong>双方书面许可，流程明显繁琐。<strong>建议大二前完成换专业。</strong></div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-num">限制 02 · 成绩底线</div>
+      <div class="rule-title">每门专业课须达 C- 以上</div>
+      <div class="rule-desc">所有用于满足目标专业要求的课程，<strong>必须以字母成绩修读</strong>，且每门须达到 <strong>C- 或以上</strong>。Pass/Fail 成绩不计入专业要求。</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-num">限制 03 · 自行负责</div>
+      <div class="rule-title">须确保不影响毕业时间</div>
+      <div class="rule-desc">学生须<strong>自行负责</strong>评估换专业对毕业时间线的影响。有疑虑时，官方建议在提交申请前<strong>先预约 Biology Advisor 免费面谈</strong>，制定逐季度计划。</div>
+    </div>
+
+  </div>
+
+  <div class="tr-section-title">从 General Biology 转入各专业的难度与要求对比</div>
+  <div class="major-transfer-list">
+
+    <div class="mt-row">
+      <div class="mt-stripe" style="background:#3A6EA8"></div>
+      <div class="mt-content">
+        <div>
+          <div class="mt-major">分子与细胞生物学</div>
+          <div class="mt-code-label">Molecular & Cell Biology · BI37</div>
+        </div>
+        <div class="mt-extra">
+          核心基础课（BILD 1/2/3、普通化学、有机化学、生化）与 General Bio <strong>高度重叠</strong>，转专业后主要补修分子生物学方向的高年级专业课（如 BICD 100 遗传学、BIMM 100 分子生物学等）即可。
+        </div>
+        <div class="mt-diff diff-easy">⭐ 较易</div>
+      </div>
+    </div>
+
+    <div class="mt-row">
+      <div class="mt-stripe" style="background:#C85A3A"></div>
+      <div class="mt-content">
+        <div>
+          <div class="mt-major">人类生物学</div>
+          <div class="mt-code-label">Human Biology · BI35</div>
+        </div>
+        <div class="mt-extra">
+          基础课重叠度高，主要追加人体系统方向课程，核心为 <strong>BIPN 100（人体生理学）</strong>及人类遗传、发育等课程。是 Pre-Med 路线的友好选择，转专业成本低。
+        </div>
+        <div class="mt-diff diff-easy">⭐ 较易</div>
+      </div>
+    </div>
+
+    <div class="mt-row">
+      <div class="mt-stripe" style="background:#2A8080"></div>
+      <div class="mt-content">
+        <div>
+          <div class="mt-major">微生物学</div>
+          <div class="mt-code-label">Microbiology · BI32</div>
+        </div>
+        <div class="mt-extra">
+          化学与生化基础课共用，主要增加微生物方向课程，核心为 <strong>BIMM 100（微生物学）</strong>与 <strong>BIMM 101（分子生物学实验）</strong>。与 General Bio 课程链衔接流畅。
+        </div>
+        <div class="mt-diff diff-easy">⭐ 较易</div>
+      </div>
+    </div>
+
+    <div class="mt-row">
+      <div class="mt-stripe" style="background:#7A8A3A"></div>
+      <div class="mt-content">
+        <div>
+          <div class="mt-major">生态学、行为学与进化</div>
+          <div class="mt-code-label">Ecology, Behavior & Evolution · BI30</div>
+        </div>
+        <div class="mt-extra">
+          追加生态进化系列（BIEB 课程），同时对<strong>统计/数学要求略高</strong>，建议同步修读生物统计学。野外调查与实地实习比重较大，注意课程时间安排。
+        </div>
+        <div class="mt-diff diff-easy">⭐ 较易</div>
+      </div>
+    </div>
+
+    <div class="mt-row">
+      <div class="mt-stripe" style="background:#1B3A5C"></div>
+      <div class="mt-content">
+        <div>
+          <div class="mt-major">神经生物学</div>
+          <div class="mt-code-label">Neurobiology · BI38</div>
+        </div>
+        <div class="mt-extra">
+          核心追加神经生理学系列（<strong>BIPN 100 → BIPN 140</strong>），部分课程有严格先修链要求，需仔细核查先修课时间表。依托UCSD顶尖神经科学师资，越早转越有优势。
+        </div>
+        <div class="mt-diff diff-medium">⚡ 中等</div>
+      </div>
+    </div>
+
+    <div class="mt-row">
+      <div class="mt-stripe" style="background:#7B5EA7"></div>
+      <div class="mt-content">
+        <div>
+          <div class="mt-major">生物信息学</div>
+          <div class="mt-code-label">Bioinformatics · BI34</div>
+        </div>
+        <div class="mt-extra">
+          <strong>唯一需要提前布局的专业。</strong>额外须修读：<strong>CSE 11</strong>（编程入门 Python/Java）、<strong>CSE 12</strong>（数据结构）、<strong>CSE 21</strong>（离散数学）、<strong>Math 20系列</strong>（微积分）。若大一未选编程课，后续课程链会严重压缩时间。<strong>建议大一上学期同步选 CSE 11。</strong>
+        </div>
+        <div class="mt-diff diff-hard">⚠️ 需提前规划</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tips-box">
+    <div class="tips-box-title">给你的实用行动建议</div>
+    <ul class="tips-list">
+      <li><strong>越早决定越好：</strong>大一结束前换专业几乎零障碍，选课规划最灵活，完全不影响四年毕业。</li>
+      <li><strong>有志于 Bioinformatics：</strong>大一第一个 Quarter 就要选 CSE 11，否则整个计算机课程链会延后，严重挤压毕业时间。</li>
+      <li><strong>先约顾问再提申请：</strong>通过 Virtual Advising Center（VAC）预约 Biology Advisor 免费面谈，制定好逐季度计划后再正式提交换专业申请，避免被退回重审。</li>
+      <li><strong>150学分是红线：</strong>超过150学分后换专业需双重审批，流程繁琐。如果已快到这个节点，优先请顾问评估风险。</li>
+      <li><strong>General Biology 的核心课是共同财富：</strong>BILD 1/2/3、化学系列、有机化学、生化——这些课在哪个专业下都算数，提前修好就是为自己留的后路。</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+function toggleDetail(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
